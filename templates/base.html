@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>EcoTrack - Govt. Initiative</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://maps.googleapis.com/maps/api/js?key={{ maps_key if maps_key else '' }}&libraries=places"
+    defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="EcoTrack Logo" class="logo">
+        <div class="brand-text">
+          <div class="title">EcoTrack</div>
+          <div class="subtitle">Govt. of India Initiative</div>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="/">Home</a>
+        <a href="/reporting">Reporting</a>
+        <a href="/shopping">Shopping</a>
+        <a href="/rewards">Rewards</a>
+        <a href="/tracking">Vehicle Tracking</a>
+        <a href="/prebook">PreBook Truck</a>
+        <a href="/education">Education</a>
+      </nav>
+     <div class="auth">
+
+ 
+{% if user %}
+<span>
+👤 {{ user }}
+🏆 {{ points }}
+</span>
+<a href="/logout" class="btn blue">Logout</a>
+{% else %}
+<a href="/login" class="btn blue">Login / Signup</a>
+{% endif %}
+
+</div>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>© {{ datetime.utcnow().year }} EcoTrack · Govt. of India Initiative</div>
+      <div class="small">Data provided by citizens. For demo use only.</div>
+    </div>
+  </footer>
+</body>
+
+</html>

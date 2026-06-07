@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page container">
+  <h2>Education & Awareness</h2>
+  <p class="muted">Learn about waste management, environmental protection, and sustainable practices</p>
+
+  <div class="grid-3 stats-cards">
+    <div class="card stat-card">
+      <div class="big">4</div>
+      <div>Educational Articles</div>
+    </div>
+    <div class="card stat-card">
+      <div class="big">3</div>
+      <div>Video Tutorials</div>
+    </div>
+    <div class="card stat-card">
+      <div class="big">3</div>
+      <div>Interactive Quizzes</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active">Articles</button>
+    <button class="tab">Videos</button>
+    <button class="tab">Quizzes</button>
+    <button class="tab">Resources</button>
+  </div>
+
+  <div class="panel">
+    <h3>Featured Article</h3>
+    <p>How to compost at home — easy steps to reduce wet waste and create nutrient-rich compost.</p>
+    <button class="btn small">Start Quiz (+10 pts)</button>
+  </div>
+</section>
+{% endblock %}

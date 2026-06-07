@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page container">
+  <h2>Eco-Friendly Shopping</h2>
+  <p class="muted">Discover sustainable products for better waste management</p>
+
+  <div class="search-row">
+    <input type="search" placeholder="Search products...">
+    <div class="filters">
+      <button class="btn small blue">All Products</button>
+      <button class="btn small outline">Bags & Containers</button>
+      <button class="btn small outline">Composting</button>
+    </div>
+  </div>
+
+  <div class="grid-3 products">
+    <div class="card product">
+      <img src="{{ url_for('static', filename='img/product/bio.jpg') }}" alt="">
+      <h4>Biodegradable Garbage Bags</h4>
+      <p>Plant-based materials</p>
+      <div class="price">₹299</div>
+      <button class="btn">Add to Cart</button>
+    </div>
+    <div class="card product">
+      <img src="{{ url_for('static', filename='img/product/compost.jpg') }}" alt="">
+      <h4>Compost Bin - Large</h4>
+      <p>Heavy-duty home compost bin</p>
+      <div class="price">₹1299</div>
+      <button class="btn">Add to Cart</button>
+    </div>
+    <div class="card product">
+      <img src="{{ url_for('static', filename='img/product/sort.jpg') }}" alt="">
+      <h4>Recycling Sorting Bins Set</h4>
+      <p>Color-coded bins for segregation</p>
+      <div class="price">₹899</div>
+      <button class="btn">Add to Cart</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

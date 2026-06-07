@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page container">
+
+    <h2>Track Your Waste Report</h2>
+
+    <p class="muted">
+        Enter your Report ID to check current status.
+    </p>
+
+    <div class="panel">
+
+        <input
+            type="number"
+            id="reportId"
+            placeholder="Enter Report ID">
+
+        <button
+            onclick="trackReport()"
+            class="btn">
+            Track Report
+        </button>
+
+    </div>
+
+    <div class="panel" id="trackingResult">
+
+        <h3>Tracking Information</h3>
+
+        <p>Status : -</p>
+        <p>Truck : -</p>
+        <p>Driver : -</p>
+
+    </div>
+
+</section>
+
+<script>
+
+async function trackReport() {
+
+    const reportId =
+        document.getElementById("reportId").value;
+
+    if (!reportId) {
+        alert("Enter Report ID");
+        return;
+    }
+
+    const response =
+        await fetch(`/api/report_status/${reportId}`);
+
+    const data =
+        await response.json();
+
+    const result =
+        document.getElementById("trackingResult");
+
+    if (!data.success) {
+
+        result.innerHTML = `
+            <h3>Tracking Information</h3>
+            <p>Report Not Found</p>
+        `;
+
+        return;
+    }
+
+    result.innerHTML = `
+        <h3>Tracking Information</h3>
+
+        <p><strong>Status:</strong> ${data.status}</p>
+
+        <p><strong>Truck:</strong>
+        ${data.truck || "Not Assigned Yet"}
+        </p>
+
+        <p><strong>Driver:</strong>
+        ${data.driver || "Not Assigned Yet"}
+        </p>
+    `;
+}
+
+</script>
+
+{% endblock %}

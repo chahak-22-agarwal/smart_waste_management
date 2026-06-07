@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <div class="container two-col">
+    <div class="left">
+      <h2>Citizen Reporting Portal</h2>
+      <p class="muted">Report waste management issues in your area and help us maintain cleaner communities</p>
+
+      <div class="panel">
+        <h3>Submit New Report</h3>
+        <form id="reportFormFront">
+          <input type="text" id="locationInput" placeholder="Enter address or landmark">
+          <select id="issueType">
+            <option value="">Select issue type</option>
+            <option>Overflowing bin</option>
+            <option>Illegal dumping</option>
+            <option>Street littering</option>
+            <option>Construction debris</option>
+          </select>
+          <select id="urgency">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+          <textarea id="desc" placeholder="Provide detailed description..."></textarea>
+          <div class="row">
+            <label class="btn small">Add Photo <input id="photoInput" type="file" hidden></label>
+            <button type="button" id="useGpsBtn" class="btn small outline">Use GPS</button>
+          </div>
+          <div id="coords" class="muted">Lat: -, Lng: -</div>
+          <button type="submit" class="btn">Submit Report</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="panel">
+        <h3>Recent Reports</h3>
+        <div id="recentReports">No reports yet.</div>
+      </div>
+      <div class="panel">
+        <h3>Emergency Contacts</h3>
+        <p>Municipal: 1800-XXX-XXXX</p>
+        <p>Pollution Board: 1800-XXX-YYYY</p>
+        <p>Health Dept: 1800-XXX-ZZZZ</p>
+      </div>
+      <div class="panel">
+        <h3>Reporting Tips</h3>
+        <ul>
+          <li>Be specific about the location</li>
+          <li>Include photos when possible</li>
+          <li>Describe urgency accurately</li>
+          <li>Follow up on your reports</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

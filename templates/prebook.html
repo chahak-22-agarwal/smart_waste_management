@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page container two-col">
+  <div class="left">
+    <h2>PreBook Collection Truck</h2>
+    <p class="muted">Schedule waste collection trucks in advance for efficient pickup.</p>
+
+    <!-- Booking Panel (User Side) -->
+    <div class="panel">
+      <h3>Confirm Booking</h3>
+      <form id="prebookForm">
+        <input placeholder="Contact Name" id="contactName" required>
+        <input placeholder="Phone Number" id="phone" required>
+        <input placeholder="Pickup Location" id="pickupLocation" required>
+        <div class="row">
+          <input type="date" id="pickupDate" required>
+          <select id="timeSlot">
+            <option>Select time slot</option>
+            <option>9AM-11AM</option>
+            <option>1PM-3PM</option>
+          </select>
+        </div>
+        <select id="wasteType">
+          <option>Select waste type</option>
+          <option>Dry</option>
+          <option>Wet</option>
+          <option>Hazardous</option>
+        </select>
+        <select id="estimatedQty">
+          <option>Select Truck Size</option>
+          <option>Small</option>
+          <option>Medium</option>
+          <option>Large</option>
+        </select>
+        <textarea id="special" placeholder="Special instructions (optional)"></textarea>
+        <button class="btn" type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <aside class="right">
+    <div class="panel">
+      <h3>Recent Bookings</h3>
+      <div id="recentBookings">No bookings yet.</div>
+    </div>
+    <div class="panel">
+      <h3>Booking Guidelines</h3>
+      <ul>
+        <li>Book at least 24 hours in advance</li>
+        <li>Ensure waste is segregated</li>
+        <li>Keep waste accessible</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+{% endblock %}

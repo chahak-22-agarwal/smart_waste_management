@@ -1,0 +1,11 @@
+**pycache**/
+*.pyc
+
+ecotrack.db
+
+uploads/
+
+.vscode/
+
+*.zip
+*.mp4

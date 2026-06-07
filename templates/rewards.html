@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page container">
+  <h2>Rewards & Loyalty Program</h2>
+  <p class="muted">Earn points for environmental activities and redeem exciting rewards</p>
+
+  <div class="grid-3 stats-cards">
+    <div class="card stat-card">
+      <div class="big">0</div>
+      <div class="stat-label">Total Points</div>
+    </div>
+    <div class="card stat-card">
+      <div class="big">Bronze</div>
+      <div class="stat-label">Current Level</div>
+    </div>
+    <div class="card stat-card">
+      <div class="big">0</div>
+      <div class="stat-label">Rewards Redeemed</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="left">
+      <h3>Available Rewards</h3>
+      <div class="grid-2">
+        <div class="card product">
+          <img src="{{ url_for('static', filename='img/rewards/bottle1.jpg') }}" alt="Eco-Friendly Bottle"
+            loading="lazy">
+          <h4>Eco-Friendly Water Bottle</h4>
+          <p class="muted small">Reusable stainless steel bottle</p>
+          <div class="price">500 points</div>
+          <button class="btn small redeem-btn" data-id="101">Redeem</button>
+        </div>
+
+        <div class="card product">
+          <img src="{{ url_for('static', filename='img/rewards/voucher.jpg') }}" alt="Shopping Voucher" loading="lazy">
+          <h4>₹100 Shopping Voucher</h4>
+          <p class="muted small">Use for eco-product purchases</p>
+          <div class="price">400 points</div>
+          <button class="btn small redeem-btn" data-id="102">Redeem</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="panel earn-panel">
+        <h3>Earn Points</h3>
+        <div class="earn">
+          <div class="row">
+            <div>Report Waste Issue</div>
+            <div>+50 pts <button class="btn tiny earn-btn" data-action="report">Earn</button></div>
+          </div>
+          <div class="row">
+            <div>Proper Waste Segregation</div>
+            <div>+25 pts <button class="btn tiny earn-btn" data-action="segregation">Earn</button></div>
+          </div>
+          <div class="row">
+            <div>Community Clean-up</div>
+            <div>+200 pts <button class="btn tiny earn-btn" data-action="cleanup">Earn</button></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

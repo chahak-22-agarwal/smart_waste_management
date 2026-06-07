@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+
+  <div class="hero-inner">
+
+    <h1>A <span class="accent-orange">Cleaner</span> <span class="accent-green">India</span>, One Click at a Time.</h1>
+    <p class="lead">EcoTrack is your official digital platform to participate in India's waste management revolution. Report, track, learn, and earn rewards for building a sustainable future.</p>
+    <div class="cta-row">
+      <a href="/reporting" class="btn large">
+        <!-- report icon -->
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h11v7H3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10h4l3 3v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Report an Issue
+      </a>
+      <a href="/prebook" class="btn outline">
+        <!-- truck icon -->
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h14v-5H3v5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 13h3l3 3v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        PreBook Truck
+      </a>
+    </div>
+  </div>
+</section>
+{% if user %}
+<div class="panel" style="margin:20px;">
+    <h3>Welcome {{ user }}</h3>
+    <h3>🏆 Points: {{ points }}</h3>
+</div>
+{% endif %}
+<section class="stats">
+  <div class="stat">
+    <div class="stat-icon icon-green" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+   <div class="num">{{ total_users }}</div>
+<div class="lbl">Registered Users</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon icon-blue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v7H3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="num">{{ total_reports }}</div>
+<div class="lbl">Reports Submitted</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon icon-gold" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 4.5L19 8l-3.5 2.9L15 15l-3-1.9L9 15l-.6-4.1L5.5 8 9 6.5 11.8 2z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="num">{{ my_points }}</div>
+<div class="lbl">My Points</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon icon-teal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13a7 7 0 0014 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+   <div class="num">{{ user }}</div>
+<div class="lbl">Logged In User</div>
+  </div>
+</section>
+
+<section class="core">
+  <h2>Core Services</h2>
+  <p class="muted">A suite of digital tools designed for active citizen participation and efficient waste management.</p>
+
+  <div class="grid-3">
+    <a class="card" href="/reporting">
+      <div class="card-icon icon-green" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 13h11v-6H3v6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Citizen Reporting</h3>
+        <p>Flag waste issues in your locality instantly.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/tracking">
+      <div class="card-icon icon-blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v7H3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Vehicle Tracking</h3>
+        <p>Live track waste collection trucks in your area.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/rewards">
+      <div class="card-icon icon-gold" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2 4 4 .5-3 2 1 4-4-2-4 2 1-4-3-2 4-.5 2-4z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Rewards Program</h3>
+        <p>Earn points for your green contributions.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/shopping">
+      <div class="card-icon icon-purple" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6h14l-1 9H7L6 6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Eco Shop</h3>
+        <p>Buy sustainable and eco-friendly products.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/prebook">
+      <div class="card-icon icon-orange" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 13h11v-6H3v6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Pre-Book a Truck</h3>
+        <p>Schedule bulk pickups with ease.</p>
+      </div>
+    </a>
+
+    <a class="card" href="/education">
+      <div class="card-icon icon-teal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Education Hub</h3>
+        <p>Learn about waste management best practices.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+{% endblock %}
